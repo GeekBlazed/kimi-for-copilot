@@ -1,0 +1,186 @@
+{
+  "name": "kimi-ai-for-copilot",
+  "displayName": "Kimi AI for Copilot Chat",
+  "description": "Pick Kimi K2 models from the Copilot Chat model picker. Vision, thinking mode, agent tools — zero config, BYOK.",
+  "icon": "resources/icon.png",
+  "version": "0.1.0",
+  "publisher": "Vizards",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/laksitha-es/kimi-for-copilot"
+  },
+  "engines": {
+    "vscode": "^1.116.0",
+    "node": ">=24"
+  },
+  "extensionDependencies": [
+    "github.copilot-chat"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "kimi",
+    "kimi k2",
+    "kimi-ai",
+    "moonshot",
+    "copilot",
+    "github copilot",
+    "copilot chat",
+    "vision",
+    "byok",
+    "language model",
+    "thinking",
+    "reasoning",
+    "ai",
+    "chat"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "enabledApiProposals": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "kimi",
+        "displayName": "Kimi AI"
+      }
+    ],
+    "commands": [
+      {
+        "command": "kimi-copilot.setApiKey",
+        "title": "%kimi-copilot.command.setApiKey%"
+      },
+      {
+        "command": "kimi-copilot.getApiKey",
+        "title": "%kimi-copilot.command.getApiKey%"
+      },
+      {
+        "command": "kimi-copilot.clearApiKey",
+        "title": "%kimi-copilot.command.clearApiKey%"
+      },
+      {
+        "command": "kimi-copilot.setVisionModel",
+        "title": "%kimi-copilot.command.setVisionModel%"
+      },
+      {
+        "command": "kimi-copilot.openSettings",
+        "title": "%kimi-copilot.command.openSettings%"
+      },
+      {
+        "command": "kimi-copilot.showLogs",
+        "title": "%kimi-copilot.command.showLogs%"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "kimiGettingStarted",
+        "title": "%kimi-copilot.walkthrough.title%",
+        "description": "%kimi-copilot.walkthrough.description%",
+        "steps": [
+          {
+            "id": "setApiKey",
+            "title": "%kimi-copilot.walkthrough.setApiKey.title%",
+            "description": "%kimi-copilot.walkthrough.setApiKey.description%",
+            "media": {
+              "markdown": "resources/walkthrough/set-api-key.md"
+            },
+            "completionEvents": [
+              "onCommand:kimi-copilot.setApiKey"
+            ]
+          },
+          {
+            "id": "showModels",
+            "title": "%kimi-copilot.walkthrough.showModels.title%",
+            "description": "%kimi-copilot.walkthrough.showModels.description%",
+            "media": {
+              "markdown": "resources/walkthrough/show-models.md"
+            }
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "%kimi-copilot.config.title%",
+      "properties": {
+        "kimi-copilot.baseUrl": {
+          "type": "string",
+          "default": "https://api.moonshot.ai/v1",
+          "description": "%kimi-copilot.config.baseUrl.description%"
+        },
+        "kimi-copilot.maxTokens": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "%kimi-copilot.config.maxTokens.description%"
+        },
+        "kimi-copilot.debug": {
+          "type": "boolean",
+          "default": false,
+          "description": "%kimi-copilot.config.debug.description%"
+        },
+        "kimi-copilot.modelIdOverrides": {
+          "type": "object",
+          "default": {
+            "kimi-k2.5": "kimi-k2.5",
+            "kimi-k2.6": "kimi-k2.6"
+          },
+          "description": "%kimi-copilot.config.modelIdOverrides.description%",
+          "additionalProperties": false,
+          "properties": {
+            "kimi-k2.5": {
+              "type": "string",
+              "description": "%kimi-copilot.config.modelIdOverrides.kimi-k2.5.description%"
+            },
+            "kimi-k2.6": {
+              "type": "string",
+              "description": "%kimi-copilot.config.modelIdOverrides.kimi-k2.6.description%"
+            },
+            "kimi-k2": {
+              "type": "string",
+              "description": "%kimi-copilot.config.modelIdOverrides.kimi-k2.description%"
+            }
+          }
+        },
+        "kimi-copilot.visionModel": {
+          "type": "string",
+          "default": "",
+          "description": "%kimi-copilot.config.visionModel.description%"
+        },
+        "kimi-copilot.visionPrompt": {
+          "type": "string",
+          "editPresentation": "multilineText",
+          "default": "Describe the visual contents of this image in detail, including any text, objects, people, or context that would be relevant for understanding it. Focus on factual visual elements.",
+          "description": "%kimi-copilot.config.visionPrompt.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('out', { recursive: true, force: true, maxRetries: process.platform === 'win32' ? 10 : 0 })\"",
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "npm run clean && tsc -watch -p ./",
+    "lint": "oxlint",
+    "format": "oxfmt --write src/",
+    "format:check": "oxfmt --check src/",
+    "package": "mkdir -p dist && vsce package -o dist/kimi-ai-for-copilot.vsix",
+    "publish": "vsce publish",
+    "login": "vsce login Vizards"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/vscode": "^1.116.0",
+    "@vscode/vsce": "^3.9.1",
+    "oxfmt": "^0.47.0",
+    "oxlint": "^1.62.0",
+    "typescript": "^6.0.3"
+  }
+}
