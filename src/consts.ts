@@ -80,7 +80,7 @@ export const MODELS: ModelDefinition[] = [
 		name: 'Kimi K2.6',
 		family: 'kimi',
 		version: 'k2.6',
-		detail: 'Latest reasoning model — images, video, 262K context',
+		detail: 'Reasoning model — images, video, 262K context',
 		maxInputTokens: 262144,
 		maxOutputTokens: 131072,
 		capabilities: {
@@ -89,5 +89,20 @@ export const MODELS: ModelDefinition[] = [
 			thinking: true,
 		},
 		requiresThinkingParam: true,
+	},
+	{
+		id: 'kimi-k3',
+		name: 'Kimi K3',
+		family: 'kimi',
+		version: 'k3',
+		detail: 'Latest reasoning model — thinking=max only, 1M context',
+		maxInputTokens: 1048576,
+		maxOutputTokens: 1048576,
+		capabilities: {
+			toolCalling: true,
+			imageInput: true,
+			thinking: true,
+		},
+		requiresThinkingParam: false,
 	},
 ];
